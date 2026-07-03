@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- Hero-Tech HUD palette (original theme, inspired by arc-reactor tech) ---- */
+  --color-void:        #06070B;
+  --color-steel:       #0F131C;
+  --color-panel:       #161B26;
+  --color-panel-2:     #1D2333;
+  --color-line:        #2A3145;
+  --color-text:        #E9ECF4;
+  --color-muted:       #8B93A7;
+  --color-gold:        #FFB020;
+  --color-gold-2:      #FFD873;
+  --color-cyan:        #29F1FF;
+  --color-cyan-2:      #7CFBFF;
+  --color-crimson:     #E23636;
+  --color-crimson-2:   #FF5C4D;
+
+  --font-display: "Orbitron", "Rajdhani", sans-serif;
+  --font-hud: "Rajdhani", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+@font-face {
+  font-family: "Orbitron";
+  src: local("Orbitron");
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background: radial-gradient(circle at 20% -10%, #17203a 0%, #06070B 45%, #030407 100%);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+/* HUD grid backdrop */
+.hud-grid {
+  background-image:
+    linear-gradient(rgba(41, 241, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(41, 241, 255, 0.05) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.hud-scanline::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.015) 0px,
+    rgba(255,255,255,0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  z-index: 40;
+}
+
+.glow-gold { box-shadow: 0 0 24px -6px rgba(255, 176, 32, 0.55); }
+.glow-cyan { box-shadow: 0 0 24px -6px rgba(41, 241, 255, 0.55); }
+.glow-crimson { box-shadow: 0 0 24px -6px rgba(226, 54, 54, 0.55); }
+
+.text-glow-gold { text-shadow: 0 0 12px rgba(255, 176, 32, 0.65); }
+.text-glow-cyan { text-shadow: 0 0 12px rgba(41, 241, 255, 0.65); }
+
+/* Reactor pulse for the core progress ring */
+@keyframes reactor-pulse {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(41,241,255,0.55)); }
+  50% { filter: drop-shadow(0 0 18px rgba(41,241,255,0.9)); }
+}
+.reactor-pulse { animation: reactor-pulse 2.4s ease-in-out infinite; }
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.float-y { animation: float-y 4s ease-in-out infinite; }
+
+/* Repulsor burst used in the celebration overlay */
+@keyframes repulsor-burst {
+  0% { transform: scale(0.2); opacity: 1; }
+  70% { opacity: 0.6; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+.repulsor-burst { animation: repulsor-burst 0.9s cubic-bezier(0.15,0.85,0.35,1) forwards; }
+
+@keyframes suit-up-in {
+  0% { transform: translateY(24px) scale(0.9); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+.suit-up-in { animation: suit-up-in 0.5s cubic-bezier(0.2,0.9,0.3,1.2) forwards; }
+
+@keyframes shard-fall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(540deg); opacity: 0; }
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--color-steel); }
+::-webkit-scrollbar-thumb { background: var(--color-line); border-radius: 8px; }
+
+.reduce-motion, .reduce-motion * { animation: none !important; transition: none !important; }
